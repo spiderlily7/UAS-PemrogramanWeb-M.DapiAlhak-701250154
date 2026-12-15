@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>@yield('title') - Nilai Mahasiswa</title>
+<title>@yield('title') - Akademika</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
 :root{--ink:#111;--dark:#1c1c1e;--muted:#a8a8a8;--card:#f3f3f3;--line:#ededed}
@@ -26,7 +26,7 @@ table{font-size:13px}
 <body>
 <div class="app">
   <aside class="side">
-    <h5 class="fw-bold mb-5">Nilai<span class="text-muted">.</span></h5>
+    <a href="{{ route('beranda') }}" class="d-block mb-5" style="color:var(--ink);font-size:20px;font-weight:700;margin-bottom:0">Akademika<span class="text-muted">.</span></a>
     <a href="{{ route('nilai.index') }}" class="{{ request()->is('nilai*') ? 'on' : '' }}">Nilai</a>
     <a href="{{ route('mahasiswa.index') }}" class="{{ request()->is('mahasiswa*') ? 'on' : '' }}">Mahasiswa</a>
     <a href="{{ route('matakuliah.index') }}" class="{{ request()->is('matakuliah*') ? 'on' : '' }}">Mata Kuliah</a>

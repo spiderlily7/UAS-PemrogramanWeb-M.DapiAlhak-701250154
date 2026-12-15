@@ -5,9 +5,20 @@ use Illuminate\Http\Request;
 
 class MahasiswaController extends Controller
 {
-    public function index()
+    public function index(Request $r)
     {
-        return view('mahasiswa.index', ['items' => Mahasiswa::orderBy('nama')->get()]);
+        $q = $r->query('q');
+        $query = Mahasiswa::orderBy('nama');
+
+        // PENCARIAN (if-then): cari berdasarkan nama, NIM, atau prodi
+        if ($q) {
+            $query->where(function ($w) use ($q) {
+                $w->where('nama', 'like', "%$q%")
+                  ->orWhere('nim', 'like', "%$q%")
+                  ->orWhere('prodi', 'like', "%$q%");
+            });
+        }
+        return view('mahasiswa.index', ['items' => $query->get(), 'q' => $q]);
     }
 
     public function store(Request $r)

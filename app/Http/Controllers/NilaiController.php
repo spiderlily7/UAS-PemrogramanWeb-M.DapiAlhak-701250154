@@ -5,10 +5,24 @@ use Illuminate\Http\Request;
 
 class NilaiController extends Controller
 {
-    public function index()
+    public function index(Request $r)
     {
+        $q = $r->query('q');
+        $query = Nilai::with(['mahasiswa', 'mataKuliah'])->latest();
+
+        // PENCARIAN (if-then): nama/NIM mahasiswa, kode/nama mata kuliah, grade, atau status
+        if ($q) {
+            $query->where(function ($w) use ($q) {
+                $w->where('grade', $q)
+                  ->orWhere('status', 'like', "%$q%")
+                  ->orWhereHas('mahasiswa', fn ($m) => $m->where('nama', 'like', "%$q%")->orWhere('nim', 'like', "%$q%"))
+                  ->orWhereHas('mataKuliah', fn ($m) => $m->where('nama', 'like', "%$q%")->orWhere('kode', 'like', "%$q%"));
+            });
+        }
+
         return view('nilai.index', [
-            'items' => Nilai::with(['mahasiswa', 'mataKuliah'])->latest()->get(),
+            'q' => $q,
+            'items' => $query->get(),
             'mahasiswas' => Mahasiswa::orderBy('nama')->get(),
             'matakuliahs' => MataKuliah::orderBy('kode')->get(),
         ]);

@@ -5,9 +5,18 @@ use Illuminate\Http\Request;
 
 class MataKuliahController extends Controller
 {
-    public function index()
+    public function index(Request $r)
     {
-        return view('matakuliah.index', ['items' => MataKuliah::orderBy('kode')->get()]);
+        $q = $r->query('q');
+        $query = MataKuliah::orderBy('kode');
+
+        // PENCARIAN (if-then): cari berdasarkan kode atau nama
+        if ($q) {
+            $query->where(function ($w) use ($q) {
+                $w->where('kode', 'like', "%$q%")->orWhere('nama', 'like', "%$q%");
+            });
+        }
+        return view('matakuliah.index', ['items' => $query->get(), 'q' => $q]);
     }
 
     public function store(Request $r)
