@@ -24,6 +24,8 @@ body{background:#dce4ea;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
 .head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:26px}
 h1{font-size:34px;font-weight:700;letter-spacing:-.02em;margin:0}
 .sub{color:var(--muted);font-size:14px;margin:6px 0 0}
+.back{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#f1f1f1;color:var(--ink);transition:.18s}
+.back:hover{background:var(--dark);color:#fff}
 .chip{background:#f1f1f1;border-radius:12px;font-size:12px;padding:7px 14px;white-space:nowrap}
 .kartu{background:var(--card);border-radius:24px;padding:22px}
 .kartu.putih{background:#fff;box-shadow:0 12px 32px rgba(0,0,0,.08);overflow-x:auto}
@@ -51,6 +53,7 @@ table{font-size:13px}
 <body>
 @php
   $menu = [
+    ['beranda', 'beranda', 'Beranda', '<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>'],
     ['nilai.index', 'nilai*', 'Nilai', '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/>'],
     ['mahasiswa.index', 'mahasiswa*', 'Mahasiswa', '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5a3 3 0 010 6M21 20c0-2.6-1.6-4.8-4-5.6"/>'],
     ['matakuliah.index', 'matakuliah*', 'Mata Kuliah', '<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19V5M8 7h7"/>'],
@@ -87,7 +90,12 @@ table{font-size:13px}
         <h1>@yield('title')</h1>
         <p class="sub">Halo, selamat datang kembali!</p>
       </div>
-      <span class="chip">{{ $ringkas['tanggal'] }}</span>
+      <div class="d-flex align-items-center gap-2">
+        <a href="{{ route('beranda') }}" class="back" aria-label="Kembali ke beranda" title="Kembali ke beranda">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        </a>
+        <span class="chip">{{ $ringkas['tanggal'] }}</span>
+      </div>
     </div>
     @if(session('ok'))<div class="alert alert-dark py-2">{{ session('ok') }}</div>@endif
     @if($errors->any())<div class="alert alert-danger py-2">@foreach($errors->all() as $e)<div>{{ $e }}</div>@endforeach</div>@endif
